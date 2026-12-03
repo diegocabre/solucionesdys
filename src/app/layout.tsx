@@ -14,9 +14,10 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 // Fuente de titulares (h1–h3), elegida en la fase 0 del rediseño (docs/rediseno-plan.md). Es variable.
 const titulares = Familjen_Grotesk({ subsets: ["latin"], variable: "--font-titulares" });
 
-const title = "Diseño y Desarrollo Web en Puerto Varas | Soluciones DyS";
+// Título y descripción de la portada; también son el respaldo de páginas sin metadata propia.
+const title = "Soluciones DyS: soluciones digitales para pymes en Puerto Varas";
 const description =
-  "Sitios web y apps a medida para pymes de Puerto Varas, Los Lagos y todo Chile, con actualizaciones, respaldos y soporte después de la entrega.";
+  "Desde Puerto Varas hacemos sitios web, Mesonero para restaurantes, reservas directas para cabañas y agentes con IA para pymes de la Región de Los Lagos.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -44,10 +45,9 @@ export const metadata: Metadata = {
       },
     ],
   },
+  // Sin title ni description: las páginas los heredaban todas. X usa los de Open Graph de cada página.
   twitter: {
     card: "summary_large_image",
-    title,
-    description,
     images: ["/og-image.png"],
   },
   // Íconos del kit de marca (dys-brand-kit/favicon), servidos desde public/.

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ServiceJsonLd } from '@/components/StructuredData';
 import AgentesIA from '@/components/AgentesIA';
 import Button from '@/components/Button';
 import { whatsappLink } from '@/lib/dys-links';
@@ -12,6 +13,8 @@ export const metadata: Metadata = {
     title: 'Agentes con IA para empresas | Soluciones DyS',
     description: 'Atienden en tu web o Telegram, agendan en tu calendario y avisan a tu equipo.',
     url: '/agentes',
+    siteName: 'Soluciones DyS',
+    locale: 'es_CL',
     type: 'website',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Soluciones DyS' }],
   },
@@ -39,6 +42,7 @@ export default function AgentesPage() {
 
   return (
     <div className="flex flex-col bg-dys-bg">
+      <ServiceJsonLd name="Agentes con IA para empresas" description={metadata.description as string} path="/agentes" />
       <section className="pt-16 pb-16 sm:pt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="firma-punto max-w-[16ch] text-titular-1 font-bold text-dys-text">Agentes con IA para tu empresa</h1>

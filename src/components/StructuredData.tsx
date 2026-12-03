@@ -52,3 +52,24 @@ export default function StructuredData() {
 
   return <JsonLd data={data} />;
 }
+
+// JSON-LD Service de una página de servicio; el proveedor es el negocio de arriba, por su @id.
+export function ServiceJsonLd({ name, description, path }: { name: string; description: string; path: string }) {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name,
+        description,
+        url: `${SITE_URL}${path}`,
+        provider: { "@id": `${SITE_URL}/#business` },
+        areaServed: [
+          ...AREA_SERVED.map((city) => ({ "@type": "City", name: city })),
+          { "@type": "AdministrativeArea", name: "Región de Los Lagos" },
+          { "@type": "Country", name: "Chile" },
+        ],
+      }}
+    />
+  );
+}

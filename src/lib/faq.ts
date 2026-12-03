@@ -1,4 +1,4 @@
-// Preguntas frecuentes del inicio. Se muestran en la página y se publican como
+// Preguntas frecuentes de /webs. Se muestran en la página y se publican como
 // datos estructurados FAQPage, así que las respuestas deben ser cortas y directas.
 
 import { BUSINESS, PRECIO_DESDE } from "@/lib/site";

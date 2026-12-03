@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ServiceJsonLd } from '@/components/StructuredData';
 import Button from '@/components/Button';
 import CabanaDemo from '@/components/CabanaDemo';
 import { OFERTAS, SITES, whatsappLink, withUtm } from '@/lib/dys-links';
@@ -12,6 +13,8 @@ export const metadata: Metadata = {
     title: 'Reservas directas para cabañas | Soluciones DyS',
     description: 'El huésped reserva y paga el abono en tu propia página, sin comisión de plataforma.',
     url: '/cabanas',
+    siteName: 'Soluciones DyS',
+    locale: 'es_CL',
     type: 'website',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Soluciones DyS' }],
   },
@@ -40,6 +43,7 @@ export default function CabanasPage() {
 
   return (
     <div className="flex flex-col bg-dys-bg">
+      <ServiceJsonLd name="Reservas directas para cabañas" description={metadata.description as string} path="/cabanas" />
       <section className="pt-16 pb-20 sm:pt-24 sm:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[6fr_5fr] gap-12 lg:gap-16 items-center">
           <div>

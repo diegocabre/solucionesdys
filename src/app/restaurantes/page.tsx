@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ServiceJsonLd } from '@/components/StructuredData';
 import Button from '@/components/Button';
 import MesaDemo from '@/components/MesaDemo';
 import { OFERTAS, SITES, whatsappLink, withUtm } from '@/lib/dys-links';
@@ -12,6 +13,8 @@ export const metadata: Metadata = {
     title: 'Mesonero: la mesa te avisa | Soluciones DyS',
     description: 'Llamar al mesonero, pedir la cuenta y ver la carta desde el celular, con un tag NFC o un QR en cada mesa.',
     url: '/restaurantes',
+    siteName: 'Soluciones DyS',
+    locale: 'es_CL',
     type: 'website',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Soluciones DyS' }],
   },
@@ -47,6 +50,7 @@ export default function RestaurantesPage() {
 
   return (
     <div className="flex flex-col bg-dys-bg">
+      <ServiceJsonLd name="Mesonero para restaurantes" description={metadata.description as string} path="/restaurantes" />
       {/* Portada: la demo jugable es la pieza memorable de la página; el resto queda sobrio. */}
       <section className="pt-16 pb-20 sm:pt-24 sm:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-12 lg:gap-16 items-center">

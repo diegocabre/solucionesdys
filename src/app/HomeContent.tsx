@@ -2,14 +2,12 @@ import Link from 'next/link';
 import AgentesIA from '@/components/AgentesIA';
 import Button from '@/components/Button';
 import FeaturedCase from '@/components/FeaturedCase';
-import Cotizador from '@/components/Cotizador';
-import FaqSection from '@/components/FaqSection';
 import ProductChooser from '@/components/ProductChooser';
 import RutaDys from '@/components/RutaDys';
 import SitiosReales from '@/components/SitiosReales';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { PARTNER_PROJECTS } from '@/lib/partners';
-import { AREA_SERVED, BUSINESS, PRECIO_DESDE } from '@/lib/site';
+import { AREA_SERVED, BUSINESS } from '@/lib/site';
 import type { ReactNode } from 'react';
 
 // "A, B, C y D"
@@ -22,26 +20,31 @@ const RESPALDO = [
   `Sitios reales para ${enumerar(PARTNER_PROJECTS.map((p) => p.name))}.`,
 ];
 
-// Ejemplos reales de cada tipo de sitio (según su descripción en partners.ts).
-// Landing Pages no tiene un caso confirmado, así que va sin ejemplo.
-const SERVICIOS = [
+// Líneas de producto: cada una resume su página y enlaza a ella, sin repetir su contenido.
+const LINEAS = [
   {
-    title: 'Sitios corporativos',
-    motivo: 'Diseño de Sitios Web',
-    description: 'Varias páginas para contar quién eres, qué ofreces y cómo contactarte, para que un cliente nuevo confíe antes de escribirte.',
-    ejemplo: PARTNER_PROJECTS.find((p) => p.name === 'Rincón del Aromo'),
+    title: 'Sitios web a medida',
+    description: 'Landing pages, sitios corporativos y tiendas online hechos a medida, con soporte después de la entrega.',
+    href: '/webs',
+    enlace: 'Ver diseño web',
   },
   {
-    title: 'Tiendas online',
-    motivo: 'Tienda Online / E-commerce',
-    description: 'Tu catálogo con carrito y pago en línea, para vender también cuando el local está cerrado.',
-    ejemplo: PARTNER_PROJECTS.find((p) => p.name === 'Dogtoralia Vet'),
+    title: 'Mesonero para restaurantes',
+    description: 'Tus clientes llaman al mesonero, piden la cuenta y ven la carta desde el celular, con un tag NFC o un QR en la mesa.',
+    href: '/restaurantes',
+    enlace: 'Ver Mesonero',
   },
   {
-    title: 'Landing pages',
-    motivo: 'Landing Page',
-    description: 'Una sola página enfocada en una oferta o campaña, pensada para que quien llega te escriba.',
-    ejemplo: undefined,
+    title: 'Agentes con IA',
+    description: 'Asistentes entrenados con la información de tu negocio que atienden en tu web o Telegram y agendan en tu calendario.',
+    href: '/agentes',
+    enlace: 'Ver agentes con IA',
+  },
+  {
+    title: 'Reservas directas para cabañas',
+    description: 'Tu propia página de reservas: el huésped ve fechas y precio y paga el abono con Mercado Pago, sin comisión de plataforma.',
+    href: '/cabanas',
+    enlace: 'Ver reservas para cabañas',
   },
 ];
 
@@ -65,16 +68,16 @@ export default function HomeContent({ serverSections }: { serverSections?: React
       <section className="pt-10 pb-20 sm:pt-24 sm:pb-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="mb-4 text-sm sm:text-base font-semibold text-dys-muted">
-            Diseño y desarrollo web en Puerto Varas
+            Soluciones DyS · Puerto Varas
           </p>
           <h1 className="firma-punto firma-punto-entrada max-w-[15ch] text-titular-1 font-bold text-dys-text">
-            Sitios web y apps a medida para tu pyme
+            Soluciones digitales para pymes de Los Lagos
           </h1>
 
           <div className="mt-6 sm:mt-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-8 lg:gap-12 items-end">
             <p className="max-w-[52ch] text-lg sm:text-xl text-dys-muted leading-relaxed">
-              Tu proyecto queda seguro y con apoyo después de la entrega: actualizaciones, respaldos y soporte. Hablas
-              directo con quien lo construye.
+              Sitios web, sistemas para restaurantes y cabañas, y agentes con IA, hechos en Puerto Varas. Hablas directo
+              con quien los construye y te acompañamos después de la entrega.
             </p>
             <div className="flex flex-col sm:flex-row lg:justify-end gap-4">
               <Button size="lg" href="/contacto" className="whitespace-nowrap">
@@ -137,57 +140,33 @@ export default function HomeContent({ serverSections }: { serverSections?: React
         </div>
       </section>
 
-      {/* Servicios como lista tipográfica: las capturas ya están arriba, aquí basta nombrar el ejemplo. */}
+      {/* Líneas de producto como lista tipográfica: cada fila lleva a su página. */}
       <section id="servicios" aria-labelledby="servicios-titulo" className="scroll-mt-20 py-24 bg-dys-bg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-12">
           <div className="space-y-5">
             <h2 id="servicios-titulo" className="text-titular-2 font-bold text-dys-text">
-              Tres formas de llevar tu negocio a internet
+              Lo que hacemos
             </h2>
             <p className="max-w-md text-lg text-dys-muted leading-relaxed">
-              Elige según lo que necesitas: captar clientes con una campaña, mostrar tu empresa o vender en línea.
-            </p>
-            <p className="text-lg text-dys-text">
-              <Link href="/contacto#formulario" className="underline underline-offset-4 decoration-dys-primary hover:text-dys-primary">
-                Desde <strong className="font-semibold">{PRECIO_DESDE}</strong> por una página estática
-              </Link>
-              .
+              Cuatro líneas de trabajo para pymes de Puerto Varas, la Región de Los Lagos y el resto de Chile.
             </p>
           </div>
 
           <ul className="border-t border-dys-border">
-            {SERVICIOS.map((servicio) => (
-              <li key={servicio.title} className="relative border-b border-dys-border py-8">
-                <h3 className="text-titular-3 font-semibold text-dys-text">{servicio.title}</h3>
-                <p className="mt-3 max-w-[60ch] text-dys-muted leading-relaxed">{servicio.description}</p>
-                {servicio.ejemplo && (
-                  <p className="mt-3 text-sm text-dys-muted">
-                    Ejemplo real:{' '}
-                    <a
-                      href={servicio.ejemplo.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="relative z-10 text-dys-link underline underline-offset-4 hover:text-dys-text"
-                    >
-                      {servicio.ejemplo.name}
-                    </a>
-                  </p>
-                )}
-                {/* after: extiende el clic a toda la fila; el ejemplo real queda por encima. */}
+            {LINEAS.map((linea) => (
+              <li key={linea.href} className="relative border-b border-dys-border py-8">
+                <h3 className="text-titular-3 font-semibold text-dys-text">{linea.title}</h3>
+                <p className="mt-3 max-w-[60ch] text-dys-muted leading-relaxed">{linea.description}</p>
+                {/* after: extiende el clic a toda la fila. */}
                 <Link
-                  href={`/contacto?motivo=${encodeURIComponent(servicio.motivo)}#formulario`}
+                  href={linea.href}
                   className="mt-4 inline-block font-semibold text-dys-link underline underline-offset-4 hover:text-dys-text after:absolute after:inset-0"
                 >
-                  Cotizar {servicio.title.toLowerCase()}
+                  {linea.enlace}
                 </Link>
               </li>
             ))}
           </ul>
-        </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
-          <Link href="/webs" className="font-semibold text-dys-link underline underline-offset-4 hover:text-dys-text">
-            Ver en detalle cómo trabajamos cada tipo de sitio
-          </Link>
         </div>
       </section>
 
@@ -196,10 +175,6 @@ export default function HomeContent({ serverSections }: { serverSections?: React
       <RutaDys />
 
       <AgentesIA />
-
-      <Cotizador />
-
-      <FaqSection />
 
       {serverSections}
 
