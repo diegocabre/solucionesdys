@@ -116,6 +116,31 @@ body {
   }
 }
 
+/* Logo del navbar: al cargar, las letras se trazan en orden y el punto cae al final;
+   con el cursor o el foco, el punto da un salto. El navbar vive en el layout, así que solo se ve
+   al entrar al sitio, no en cada navegación. */
+@media (prefers-reduced-motion: no-preference) {
+  .logo-vivo path {
+    stroke-dasharray: 1;
+    animation: tramo-entra 600ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  .logo-vivo path:nth-child(2) { animation-delay: 120ms; }
+  .logo-vivo path:nth-child(3) { animation-delay: 200ms; }
+  .logo-vivo path:nth-child(4) { animation-delay: 280ms; }
+
+  .logo-vivo circle {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    /* backwards, no both: si la animación retuviera su transform, taparía el del hover. */
+    animation: firma-punto-entrada 520ms cubic-bezier(0.2, 0.9, 0.3, 1.35) 700ms backwards;
+    transition: transform 380ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .logo-vivo:hover circle,
+  .logo-vivo:focus-visible circle {
+    transform: translateY(-40%);
+  }
+}
+
 /* Sitios reales del inicio: la captura completa baja dentro de su marco 24:11 con el cursor,
    el foco o, en táctil, al quedar a la vista tras deslizar. Baja lento y sube rápido.
    Con movimiento reducido no se mueve: se ve la parte de arriba. */

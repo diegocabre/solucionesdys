@@ -1,7 +1,6 @@
 "use client";
 
 import { Menu, X, ChevronDown } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
@@ -67,15 +66,17 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Wordmark DyS.: nunca bajo 80 px de ancho (regla del kit de marca). */}
-          <Link href="/" className="flex items-center shrink-0">
-            <Image
-              src="/assets/img/logo/dys-logo-para-fondo-oscuro.svg"
-              alt="Soluciones DyS"
-              width={96}
-              height={54}
-              className="w-24 h-auto"
-              priority
-            />
+          {/* SVG en línea (mismo trazo que dys-logo-para-fondo-oscuro.svg) para poder animarlo con CSS. */}
+          <Link href="/" className="logo-vivo flex items-center shrink-0" aria-label="Soluciones DyS, ir al inicio">
+            <svg viewBox="216 334 770 434" className="w-24 h-auto" aria-hidden="true">
+              <g fill="none" strokeWidth="46" strokeLinecap="round" strokeLinejoin="round">
+                <path pathLength={1} d="M262 380 V650 H335 A135 135 0 0 0 335 380 Z" stroke="#34D399" />
+                <path pathLength={1} d="M545 500 L603 640" stroke="#F6F1E7" />
+                <path pathLength={1} d="M661 500 L573 722" stroke="#F6F1E7" />
+                <path pathLength={1} d="M860 430 C830 380 740 385 735 440 C730 500 860 510 865 585 C870 650 770 665 735 610" stroke="#4C9AFF" />
+                <circle cx="930" cy="639" r="34" fill="#FFD60A" />
+              </g>
+            </svg>
           </Link>
 
           {/* Desktop Menu */}
