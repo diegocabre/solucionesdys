@@ -2,6 +2,7 @@ import Link from 'next/link';
 import AgentesIATeaser from '@/components/AgentesIATeaser';
 import Button from '@/components/Button';
 import FeaturedCase from '@/components/FeaturedCase';
+import HeroDevice3D from '@/components/HeroDevice3D';
 import ProductChooser from '@/components/ProductChooser';
 import RutaDysTeaser from '@/components/RutaDysTeaser';
 import SitiosReales from '@/components/SitiosReales';
@@ -74,7 +75,7 @@ export default function HomeContent({ serverSections }: { serverSections?: React
             Soluciones digitales para pymes de Los Lagos
           </h1>
 
-          <div className="mt-6 sm:mt-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-8 lg:gap-12 items-end">
+          <div className="mt-6 sm:mt-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_auto] gap-8 lg:gap-12 items-end">
             <p className="max-w-[52ch] text-lg sm:text-xl text-dys-muted leading-relaxed">
               Sitios web, sistemas para restaurantes y cabañas, y agentes con IA, hechos en Puerto Varas. Hablas directo
               con quien los construye y te acompañamos después de la entrega.
@@ -101,6 +102,9 @@ export default function HomeContent({ serverSections }: { serverSections?: React
                 </Button>
               </div>
             </div>
+
+            {/* Demo 3D interactiva: teléfono con Mesonero real dentro (solo lg+) */}
+            <HeroDevice3D />
           </div>
           <p className="mt-8 text-dys-muted">
             <a href="#opiniones" className="underline underline-offset-4 decoration-dys-border hover:text-dys-text">

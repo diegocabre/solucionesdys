@@ -52,8 +52,8 @@ function contentSecurityPolicy(): string {
     // la recolección entre subdominios de una letra (a.clarity.ms, k.clarity.ms…), por eso
     // *.clarity.ms es el valor que documenta Microsoft; se limita a connect-src.
     `connect-src 'self' https://midas.minsal.cl https://challenges.cloudflare.com https://*.clarity.ms${chat}${toolbar.connect}`,
-    // Mapa de farmacias (OpenStreetMap) y el widget de Turnstile.
-    `frame-src https://challenges.cloudflare.com https://www.openstreetmap.org${toolbar.frame}`,
+    // Mapa de farmacias (OpenStreetMap), Turnstile y embeds propios (demo 3D).
+    `frame-src 'self' https://challenges.cloudflare.com https://www.openstreetmap.org${toolbar.frame}`,
     "frame-ancestors 'self'",
     "object-src 'none'",
     "base-uri 'self'",
