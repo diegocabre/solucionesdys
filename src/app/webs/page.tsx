@@ -9,6 +9,7 @@ import FaqSection from '@/components/FaqSection';
 import { ServiceJsonLd } from '@/components/StructuredData';
 import { getTestimoniosPublicados } from '@/lib/casos';
 import { PRECIO_DESDE, SITE_URL } from '@/lib/site';
+import TestimoniosCercanos from '@/components/TestimoniosCercanos';
 
 const description =
   "Diseño de sitios web, landing pages y tiendas online en Puerto Varas: rápidos en el celular, preparados para Google y con soporte después de la entrega.";
@@ -256,6 +257,14 @@ export default function WebsPage() {
       <Cotizador />
 
       <FaqSection />
+
+      {/* Prueba social junto al cotizador: 2 testimonios reales + enlace a Google */}
+      <section aria-labelledby="testimonios-webs" className="dys-light bg-dys-bg py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="testimonios-webs" className="sr-only">Opiniones de clientes</h2>
+          <TestimoniosCercanos max={2} />
+        </div>
+      </section>
 
       {/* Guías del blog para decidir qué sitio conviene y cómo aparecer en Google */}
       <section aria-labelledby="guias" className="dys-light bg-dys-bg py-20">

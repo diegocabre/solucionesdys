@@ -3,6 +3,7 @@ import { ServiceJsonLd } from '@/components/StructuredData';
 import Button from '@/components/Button';
 import MesaDemo from '@/components/MesaDemo';
 import { OFERTAS, SITES, whatsappLink, withUtm } from '@/lib/dys-links';
+import TestimoniosCercanos from '@/components/TestimoniosCercanos';
 
 export const metadata: Metadata = {
   title: 'Mesonero: la mesa le avisa al mesonero, sin instalar nada',
@@ -114,6 +115,14 @@ export default function RestaurantesPage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Prueba social junto a la oferta: 2 testimonios reales + enlace a Google */}
+      <section aria-labelledby="testimonios-restaurantes" className="dys-light bg-dys-bg py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="testimonios-restaurantes" className="sr-only">Opiniones de clientes</h2>
+          <TestimoniosCercanos max={2} />
         </div>
       </section>
 

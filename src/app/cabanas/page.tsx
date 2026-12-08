@@ -3,6 +3,7 @@ import { ServiceJsonLd } from '@/components/StructuredData';
 import Button from '@/components/Button';
 import CabanaDemo from '@/components/CabanaDemo';
 import { OFERTAS, SITES, whatsappLink, withUtm } from '@/lib/dys-links';
+import TestimoniosCercanos from '@/components/TestimoniosCercanos';
 
 export const metadata: Metadata = {
   title: 'Reservas directas para cabañas, sin comisión de plataforma',
@@ -104,6 +105,14 @@ export default function CabanasPage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Prueba social junto a la oferta: 2 testimonios reales + enlace a Google */}
+      <section aria-labelledby="testimonios-cabanas" className="dys-light bg-dys-bg py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="testimonios-cabanas" className="sr-only">Opiniones de clientes</h2>
+          <TestimoniosCercanos max={2} />
         </div>
       </section>
 
