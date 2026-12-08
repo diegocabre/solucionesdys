@@ -45,8 +45,8 @@ function AvisoSinVerificacion() {
   );
 }
 
-// theme: "dark" sobre las zonas negras del sitio, "light" sobre las franjas marfil (.dys-light).
-export default function TurnstileWidget({ resetKey, theme = "dark" }: { resetKey?: unknown; theme?: "light" | "dark" }) {
+// Componente interno que renderiza el widget (se carga perezosamente).
+function TurnstileInner({ resetKey, theme = "dark" }: { resetKey?: unknown; theme?: "light" | "dark" }) {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const container = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
@@ -61,7 +61,6 @@ export default function TurnstileWidget({ resetKey, theme = "dark" }: { resetKey
       language: "es",
       size: "flexible",
       callback: () => setFallo(false),
-      // Llave inválida, dominio no autorizado en Cloudflare, red bloqueada, etc.
       "error-callback": (code) => {
         console.error("[turnstile] Error del widget:", code);
         setFallo(true);
@@ -69,7 +68,6 @@ export default function TurnstileWidget({ resetKey, theme = "dark" }: { resetKey
     });
   }, [siteKey, theme]);
 
-  // Si el script ya estaba cargado (p. ej. al volver a /contacto), se dibuja de inmediato.
   useEffect(() => {
     render();
     return () => {
@@ -78,7 +76,6 @@ export default function TurnstileWidget({ resetKey, theme = "dark" }: { resetKey
     };
   }, [render]);
 
-  // Cada token sirve una sola vez: tras cada envío se pide uno nuevo.
   useEffect(() => {
     if (ultimoResetKey.current === resetKey) return;
     ultimoResetKey.current = resetKey;
@@ -86,7 +83,6 @@ export default function TurnstileWidget({ resetKey, theme = "dark" }: { resetKey
   }, [resetKey]);
 
   if (!siteKey) {
-    // En desarrollo el servidor omite la verificación si falta la llave; en producción no.
     if (process.env.NODE_ENV !== "production") return null;
     console.error("[turnstile] Falta NEXT_PUBLIC_TURNSTILE_SITE_KEY en el build: agrégala en Vercel y vuelve a desplegar.");
     return <AvisoSinVerificacion />;
@@ -103,5 +99,41 @@ export default function TurnstileWidget({ resetKey, theme = "dark" }: { resetKey
       <div ref={container} className="min-h-[65px]" />
       {fallo && <AvisoSinVerificacion />}
     </>
+  );
+}
+
+// Wrapper que usa IntersectionObserver para cargar el widget solo cuando el formulario es visible.
+export default function TurnstileWidget({ resetKey, theme = "dark" }: { resetKey?: unknown; theme?: "light" | "dark" }) {
+  const [isVisible, setIsVisible] = useState(false);
+  const targetRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = targetRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(el);
+        }
+      },
+      { rootMargin: "200px" }
+    );
+
+    observer.observe(el);
+
+    // Si ya está en viewport al montar (p. ej. página corta), forzar visibilidad
+    const rect = el.getBoundingClientRect();
+    const inViewport = rect.top < window.innerHeight && rect.bottom > 0;
+    if (inViewport) setIsVisible(true);
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={targetRef} className="min-h-[65px]">
+      {isVisible && <TurnstileInner resetKey={resetKey} theme={theme} />}
+    </div>
   );
 }
