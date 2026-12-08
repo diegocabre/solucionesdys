@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import AgentesIA from '@/components/AgentesIA';
+import AgentesIATeaser from '@/components/AgentesIATeaser';
 import Button from '@/components/Button';
 import FeaturedCase from '@/components/FeaturedCase';
 import ProductChooser from '@/components/ProductChooser';
-import RutaDys from '@/components/RutaDys';
+import RutaDysTeaser from '@/components/RutaDysTeaser';
 import SitiosReales from '@/components/SitiosReales';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { PARTNER_PROJECTS } from '@/lib/partners';
@@ -80,13 +80,26 @@ export default function HomeContent({ serverSections }: { serverSections?: React
               con quien los construye y te acompañamos después de la entrega.
             </p>
             <div className="flex flex-col sm:flex-row lg:justify-end gap-4">
-              <Button size="lg" href="/contacto" className="whitespace-nowrap">
-                Cotizar mi proyecto
+              {/* Móvil: un solo CTA principal → WhatsApp con texto pre-rellenado.
+                  Desktop: dos botones (formulario + WhatsApp). */}
+              <Button
+                size="lg"
+                href={BUSINESS.whatsapp + "?text=Hola, quiero cotizar mi proyecto"}
+                external
+                className="whitespace-nowrap sm:hidden"
+              >
+                <WhatsAppIcon className="size-5 mr-2" />
+                Cotizar por WhatsApp
               </Button>
-              <Button size="lg" variant="outline" href={BUSINESS.whatsapp} external className="whitespace-nowrap">
-                <WhatsAppIcon className="size-5" />
-                Escribir por WhatsApp
-              </Button>
+              <div className="hidden sm:flex sm:flex-row gap-4">
+                <Button size="lg" href="/contacto" className="whitespace-nowrap">
+                  Cotizar mi proyecto
+                </Button>
+                <Button size="lg" variant="outline" href={BUSINESS.whatsapp} external className="whitespace-nowrap">
+                  <WhatsAppIcon className="size-5" />
+                  Escribir por WhatsApp
+                </Button>
+              </div>
             </div>
           </div>
           <p className="mt-8 text-dys-muted">
@@ -172,9 +185,9 @@ export default function HomeContent({ serverSections }: { serverSections?: React
 
       <FeaturedCase />
 
-      <RutaDys />
+      <RutaDysTeaser />
 
-      <AgentesIA />
+      <AgentesIATeaser />
 
       {serverSections}
 
