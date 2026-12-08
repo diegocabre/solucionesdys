@@ -2,9 +2,14 @@ import Link from "next/link";
 import { getPosts } from "@/lib/blog";
 
 // Enlaces internos a los artículos más recientes del blog (componente de servidor).
-export default function UltimosArticulos({ limit = 3 }: { limit?: number }) {
-  const posts = getPosts().slice(0, limit);
-  if (posts.length === 0) return null;
+// Si hay menos de `minPosts` publicados, no renderiza la sección (evita "blog vacío").
+export default function UltimosArticulos({
+  limit = 3,
+  minPosts = 3,
+}: { limit?: number; minPosts?: number } = {}) {
+  const posts = getPosts();
+  const visible = posts.slice(0, limit);
+  if (posts.length < minPosts) return null;
 
   return (
     <section aria-labelledby="ultimos-articulos" className="py-24 bg-dys-bg border-t border-dys-border">
@@ -19,7 +24,7 @@ export default function UltimosArticulos({ limit = 3 }: { limit?: number }) {
         </div>
 
         <ul className="border-t border-dys-border">
-          {posts.map((post) => (
+          {visible.map((post) => (
             <li key={post.slug} className="border-b border-dys-border">
               <Link href={`/blog/${post.slug}`} className="group block py-6">
                 <span className="block font-display text-xl sm:text-2xl font-semibold text-dys-text underline-offset-4 decoration-2 group-hover:underline group-hover:decoration-dys-primary">

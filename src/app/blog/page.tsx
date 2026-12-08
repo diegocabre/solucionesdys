@@ -42,6 +42,9 @@ export default function BlogPage() {
     })),
   };
 
+  // Si hay pocos posts, mostramos un CTA para sugerir temas / suscribirse
+  const fewPosts = posts.length < 4;
+
   return (
     <div className="bg-dys-bg py-16">
       <JsonLd data={jsonLd} />
@@ -84,6 +87,32 @@ export default function BlogPage() {
             </li>
           ))}
         </ul>
+
+        {fewPosts && (
+          <section className="dys-light bg-dys-bg rounded-2xl p-8 sm:p-12 text-center border border-dys-border">
+            <h3 className="text-titular-3 font-semibold text-dys-text">
+              ¿Te gustaría leer sobre algún tema en concreto?
+            </h3>
+            <p className="mt-3 max-w-2xl mx-auto text-lg text-dys-muted leading-relaxed">
+              Este blog está empezando. Si tienes dudas sobre sitios web, Google Maps, IA para pymes o cualquier tema
+              que te quite el sueño, escríbenos y lo convertimos en la próxima guía.
+            </p>
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+              <Link
+                href="/contacto"
+                className="inline-flex h-11 items-center justify-center rounded-lg bg-dys-primary px-5 text-base font-semibold text-dys-on-primary transition-colors hover:bg-dys-primary/85"
+              >
+                Sugerir tema
+              </Link>
+              <a
+                href="/blog/rss.xml"
+                className="inline-flex h-11 items-center justify-center rounded-lg border-2 border-dys-primary px-5 text-base font-semibold text-dys-primary transition-colors hover:bg-dys-primary/10"
+              >
+                <Rss className="w-4 h-4 mr-2" aria-hidden="true" /> Suscribirse por RSS
+              </a>
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );

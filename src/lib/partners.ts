@@ -22,19 +22,6 @@ export interface PartnerProject {
 export const PARTNER_PROJECTS: PartnerProject[] = [
   {
     id: 1,
-    name: "Rincón del Aromo",
-    category: "Cowork, cafetería y talleres",
-    description: "Un espacio inspirador y colaborativo en el sur de Chile. Sitio web corporativo completo con presentación de sus servicios de cafetería premium, arriendo de salas de reuniones, puestos de cowork y calendario de talleres dinámicos.",
-    summary: "Sitio web real para un cowork, cafetería y espacio de talleres en Puerto Varas.",
-    url: "https://www.rincondelaromo.com/home",
-    image: "/assets/img/partners/rincon-del-aromo-web.jpg",
-    pagina: { src: "/assets/img/partners/rincon-del-aromo-completa.webp", alto: 4263 },
-    tags: ["React", "Next.js", "TailwindCSS", "Framer Motion"],
-    gradient: "from-[#aa7b49] via-[#bf915f] to-[#5c3e21]",
-    features: ["Arriendo de espacios", "Menú de cafetería", "Calendario de actividades"]
-  },
-  {
-    id: 2,
     name: "Estribor Consultores",
     category: "Consultoría en seguridad, personas y sostenibilidad",
     description: "Consultora boutique de Puerto Varas que asesora a empresas de acuicultura, construcción, energía e industria en gestión de personas, seguridad laboral, sostenibilidad y comunicaciones. Sitio corporativo con sus servicios por sector, recursos, portal de empleo y agenda de reuniones.",
@@ -47,7 +34,7 @@ export const PARTNER_PROJECTS: PartnerProject[] = [
     features: ["Servicios por sector", "Portal de empleo", "Agenda de reuniones"]
   },
   {
-    id: 3,
+    id: 2,
     name: "Dogtoralia Vet",
     category: "Veterinaria y tienda online",
     description: "Clínicas veterinarias con sedes en Puente Alto y Santiago Centro. Sitio web con sus servicios de atención veterinaria, tienda online de productos para el bienestar de las mascotas y contacto directo por WhatsApp.",
@@ -60,7 +47,7 @@ export const PARTNER_PROJECTS: PartnerProject[] = [
     features: ["Tienda online de productos", "Servicios veterinarios", "Contacto por WhatsApp"]
   },
   {
-    id: 4,
+    id: 3,
     name: "Caroline Magic",
     category: "Tarot evolutivo y arte místico",
     description: "Espacio sagrado y contemporáneo de tarot evolutivo guiado por Caroline. Sitio con oráculo interactivo del día, agenda de lecturas y talleres grupales, y una identidad visual mística que conecta arte, energía y transformación personal.",
