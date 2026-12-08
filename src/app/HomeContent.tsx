@@ -71,7 +71,7 @@ export default function HomeContent({ serverSections }: { serverSections?: React
           <p className="mb-4 text-sm sm:text-base font-semibold text-dys-muted">
             Soluciones DyS · Puerto Varas
           </p>
-          <h1 className="firma-punto firma-punto-entrada max-w-[15ch] text-titular-1 font-bold text-dys-text">
+          <h1 className="firma-punto firma-punto-entrada max-w-[28ch] text-titular-1 font-bold text-dys-text">
             Soluciones digitales para pymes de Los Lagos
           </h1>
 
