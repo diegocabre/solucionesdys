@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
 import { sendContactEmail, FormState } from "./actions";
 import TurnstileWidget from "@/components/TurnstileWidget";
+import HoneypotField from "@/components/HoneypotField";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { agregarAtribucion } from "@/lib/attribution";
 import dynamic from "next/dynamic";
@@ -113,17 +114,7 @@ export default function ContactoPage() {
             <h2 className="text-titular-3 font-semibold">Envíanos tu consulta</h2>
             <div className="mt-6">
                 <form action={enviar} className="relative space-y-5">
-                  {/* Honeypot anti-spam: invisible para personas, los bots suelen rellenarlo */}
-                  <div className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden" aria-hidden="true">
-                    <label htmlFor="hp_check_x9">No completar este campo</label>
-                    <input
-                      id="hp_check_x9"
-                      name="hp_check_x9"
-                      type="text"
-                      tabIndex={-1}
-                      autoComplete="off"
-                    />
-                  </div>
+                  <HoneypotField />
                   {state.message && (
                     <p role="status" className="p-4 rounded-lg border border-dys-primary/40 bg-dys-surface text-dys-text">
                       {state.message}

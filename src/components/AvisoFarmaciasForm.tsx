@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import Button from "@/components/Button";
 import TurnstileWidget from "@/components/TurnstileWidget";
+import HoneypotField from "@/components/HoneypotField";
 import { suscribirAviso, type AvisoState } from "@/app/comunidad/farmacias-de-turno/actions";
 
 const initialState: AvisoState = { ok: false, mensaje: "" };
@@ -35,10 +36,7 @@ export default function AvisoFarmaciasForm({ comunas }: { comunas: { slug: strin
       ) : (
         <form action={formAction} className="relative mt-6 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
           {/* Honeypot anti-spam: invisible para personas, los bots suelen rellenarlo */}
-          <div className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden" aria-hidden="true">
-            <label htmlFor="aviso-hp">No completar este campo</label>
-            <input id="aviso-hp" name="hp_check_x9" type="text" tabIndex={-1} autoComplete="off" />
-          </div>
+          <HoneypotField />
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="aviso-email" className="block mb-1.5 font-semibold text-dys-text">

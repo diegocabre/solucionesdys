@@ -4,6 +4,7 @@ import Link from "next/link";
 import { startTransition, useActionState, type FormEvent } from "react";
 import Button from "@/components/Button";
 import TurnstileWidget from "@/components/TurnstileWidget";
+import HoneypotField from "@/components/HoneypotField";
 import { inscribirNegocio, type FichaState } from "@/app/comunidad/directorio/actions";
 
 const initialState: FichaState = { ok: false, mensaje: "" };
@@ -42,10 +43,7 @@ export default function InscribirNegocioForm({ rubros, comunas }: Props) {
   return (
     <form onSubmit={enviar} className="relative space-y-6">
       {/* Honeypot anti-spam: invisible para personas, los bots suelen rellenarlo */}
-      <div className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden" aria-hidden="true">
-        <label htmlFor="neg-hp">No completar este campo</label>
-        <input id="neg-hp" name="hp_check_x9" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
+      <HoneypotField />
 
       <fieldset className="space-y-5">
         <legend className="text-lg font-bold text-dys-text mb-2">Tu negocio (se publica)</legend>
