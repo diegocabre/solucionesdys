@@ -74,37 +74,31 @@ export default function HomeContent({ serverSections }: { serverSections?: React
             Soluciones digitales para pymes de Los Lagos
           </h1>
 
-          <div className="mt-6 sm:mt-10 lg:grid lg:grid-cols-[1fr_auto] lg:gap-8 lg:gap-12 items-start">
-            <div className="space-y-6">
-              <p className="max-w-[52ch] text-lg sm:text-xl text-dys-muted leading-relaxed">
-                Sitios web, sistemas para restaurantes y cabañas, y agentes con IA, hechos en Puerto Varas. Hablas directo
-                con quien los construye y te acompañamos después de la entrega.
-              </p>
-              <div className="flex flex-col sm:flex-row lg:justify-end gap-4">
-                {/* Móvil: un solo CTA principal → WhatsApp con texto pre-rellenado.
-                    Desktop: dos botones (formulario + WhatsApp). */}
-                <Button
-                  size="lg"
-                  href={BUSINESS.whatsapp + "?text=Hola, quiero cotizar mi proyecto"}
-                  external
-                  className="whitespace-nowrap sm:hidden"
-                >
-                  <WhatsAppIcon className="size-5 mr-2" />
-                  Cotizar por WhatsApp
-                </Button>
-                <div className="hidden sm:flex sm:flex-row gap-4">
-                  <Button size="lg" href="/contacto" className="whitespace-nowrap">
-                    Cotizar mi proyecto
-                  </Button>
-                  <Button size="lg" variant="outline" href={BUSINESS.whatsapp} external className="whitespace-nowrap">
-                    <WhatsAppIcon className="size-5" />
-                    Escribir por WhatsApp
-                  </Button>
-                </div>
-              </div>
+          <div className="mt-6 sm:mt-10 space-y-6">
+            <p className="max-w-[52ch] text-lg sm:text-xl text-dys-muted leading-relaxed">
+              Sitios web, sistemas para restaurantes y cabañas, y agentes con IA, hechos en Puerto Varas. Hablas directo
+              con quien los construye y te acompañamos después de la entrega.
+            </p>
+            {/* Móvil: un solo CTA principal → WhatsApp con texto pre-rellenado.
+                Desde sm: dos botones (formulario + WhatsApp). */}
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button
+                size="lg"
+                href={`${BUSINESS.whatsapp}?text=${encodeURIComponent("Hola, quiero cotizar mi proyecto")}`}
+                external
+                className="whitespace-nowrap sm:hidden"
+              >
+                <WhatsAppIcon className="size-5 mr-2" />
+                Cotizar por WhatsApp
+              </Button>
+              <Button size="lg" href="/contacto" className="whitespace-nowrap max-sm:hidden">
+                Cotizar mi proyecto
+              </Button>
+              <Button size="lg" variant="outline" href={BUSINESS.whatsapp} external className="whitespace-nowrap max-sm:hidden">
+                <WhatsAppIcon className="size-5" />
+                Escribir por WhatsApp
+              </Button>
             </div>
-
-            {/* Demo 3D interactiva: teléfono con Mesonero real dentro (solo lg+) */}
           </div>
           <p className="mt-8 text-dys-muted">
             <a href="#opiniones" className="underline underline-offset-4 decoration-dys-border hover:text-dys-text">
