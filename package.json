@@ -12,10 +12,8 @@
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
-    "@n8n/chat": "2.4.0",
+    "@n8n/chat": "2.6.0",
     "@next/mdx": "^16.2.1",
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
     "@upstash/ratelimit": "^2.2.0",
     "@upstash/redis": "^1.39.0",
     "@vercel/analytics": "^2.0.1",
@@ -26,8 +24,7 @@
     "react-dom": "19.2.4",
     "remark-frontmatter": "^5.0.0",
     "remark-gfm": "^4.0.1",
-    "resend": "^6.28.1",
-    "three": "^0.187.0"
+    "resend": "^6.28.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
