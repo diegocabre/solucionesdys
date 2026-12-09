@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from "node:crypto";
 import { Resend } from "resend";
 import { getRedis } from "@/lib/redis";
 import { filtrarPorComuna, type FarmaciasResponse } from "@/lib/farmacias";
@@ -27,7 +28,10 @@ const MAX_CUERPO = 3 * 1024 * 1024;
 
 function autorizado(request: Request): boolean {
   const secret = process.env.CRON_SECRET;
-  return Boolean(secret) && request.headers.get("authorization") === `Bearer ${secret}`;
+  if (!secret) return false;
+  // Hash a largo fijo para comparar en tiempo constante sin filtrar el largo del secreto.
+  const hash = (v: string) => createHash("sha256").update(v).digest();
+  return timingSafeEqual(hash(request.headers.get("authorization") ?? ""), hash(`Bearer ${secret}`));
 }
 
 async function enviarAvisos(data: FarmaciasResponse): Promise<Response> {
