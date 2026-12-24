@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 
 const securityHeaders = [
-  // Evita que el sitio sea embebido en un iframe ajeno (protección contra clickjacking)
-  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  // Evita que el sitio sea embebido en un iframe, propio o ajeno (protección contra clickjacking)
+  { key: "X-Frame-Options", value: "DENY" },
   // Evita que el navegador intente "adivinar" tipos MIME (protección XSS/mime-sniffing)
   { key: "X-Content-Type-Options", value: "nosniff" },
   // Limita cuánta información de la URL de origen se envía al navegar a otros sitios
@@ -54,7 +54,7 @@ function contentSecurityPolicy(): string {
     `connect-src 'self' https://midas.minsal.cl https://challenges.cloudflare.com https://*.clarity.ms${chat}${toolbar.connect}`,
     // Mapa de farmacias (OpenStreetMap) y Turnstile.
     `frame-src https://challenges.cloudflare.com https://www.openstreetmap.org${toolbar.frame}`,
-    "frame-ancestors 'self'",
+    "frame-ancestors 'none'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
