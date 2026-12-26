@@ -36,7 +36,7 @@ const pasos = [
 const incluye = [
   { title: 'Para tu huésped', items: ['Disponibilidad y precio al tiro', 'Pago del abono con Mercado Pago', 'Confirmación por correo y código de reserva'] },
   { title: 'Para ti', items: ['Precio por noche según el grupo y los días', 'Panel para ver reservas y bloquear fechas', 'Una o varias cabañas en la misma página'] },
-  { title: 'Sin comisión', items: ['El abono llega a tu cuenta de Mercado Pago', 'Tratas directo con tu huésped', 'Tu página, tus fotos y tu marca'] },
+  { title: 'Sin comisión', items: ['El abono llega a tu cuenta de Mercado Pago', 'Mercado Pago cobra su propia tarifa por cada pago', 'Tratas directo con tu huésped', 'Tu página, tus fotos y tu marca'] },
 ];
 
 export default function CabanasPage() {

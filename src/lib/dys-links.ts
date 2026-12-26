@@ -11,7 +11,7 @@ export const SITES = {
 // Condiciones que aparecen hoy en los reels. Si cambian, se cambian aquí.
 export const OFERTAS = {
   restaurantes: "Prueba de 30 días sin costo para 3 restaurantes de Puerto Varas.",
-  cabanas: "Piloto sin costo hasta el 31 de diciembre para 3 cabañas del sur.",
+  cabanas: "Prueba de 30 días sin costo para 3 cabañas del sur. Los 30 días parten cuando tu página está publicada.",
 } as const;
 
 type Utm = {
