@@ -9,9 +9,9 @@ Responde en español de Chile, corto y legible desde el celular. Objetivo de cad
 
 ## Entradas que necesita
 1. Proyecto o cliente (nombre, qué hace el sitio o sistema, cuenta de Instagram si existe).
-2. Confirmar permiso del cliente: ya autorizaron mostrarlos a cambio de etiquetarlos (Dogtoralia @dogtoraliavet, Caroline Magic @carolinemagic.cl; Estribor y Reservas Cabañas Sur no tienen Instagram, se nombran en texto en pantalla y el link va en la descripción). No mencionar a Rincón del Aromo (cierra en diciembre).
-3. La oferta que ilustra el caso: Mesonero para restaurantes (demo restaurantes.solucionesdys.cl, prueba de 30 días sin costo para 3 restaurantes de Puerto Varas, CTA "comenta MESA"), reservas directas sin comisión (reservas.solucionesdys.cl, piloto sin costo hasta el 31 dic, "busco 3 cabañas más", CTA "comenta CABAÑA"), catálogo con pedido por WhatsApp, sitio corporativo a medida, sitio de marca personal.
-4. **Honestidad:** si no hay cliente o piloto real, se muestra como demo ("Así funciona") y nunca como caso real. Solo mostrar funciones que el producto ya tiene. Nunca la palabra 'gratis': decir 'sin costo'.
+2. Confirmar permiso del cliente: ya autorizaron mostrarlos a cambio de etiquetarlos (Dogtoralia @dogtoraliavet, Caroline Magic @carolinemagic.cl; Estribor y Reservas Cabañas Sur no tienen Instagram, se nombran en texto en pantalla y el link va en la descripción).
+3. La oferta que ilustra el caso: Mesonero para restaurantes (demo restaurantes.solucionesdys.cl, prueba de 30 días sin costo para 3 restaurantes de Puerto Varas, CTA "comenta MESA"), reservas directas sin comisión (reservas.solucionesdys.cl, piloto de 30 días sin costo desde que el sistema queda funcionando, para 3 cabañas, CTA "comenta CABAÑA"), catálogo con pedido por WhatsApp, sitio corporativo a medida, sitio de marca personal.
+4. **Honestidad:** si no hay cliente o piloto real, se muestra como demo ("Así funciona") y nunca como caso real. Solo mostrar funciones que el producto ya tiene. Nunca la palabra 'gratis': decir 'sin costo'. Antes de escribir cuántos cupos quedan, preguntar a Diego.
 
 ## Estructura obligatoria (20 a 30 s)
 - **Gancho (0-2 s):** una pregunta o dolor concreto del cliente, en texto grande en pantalla, sin logo ni intro, sin jerga técnica.
@@ -40,7 +40,7 @@ Variar entre dolor, pregunta y dato. Evitar palabras como backend, framework, AP
 - Grabar solo partes públicas; nunca paneles de administración ni datos reales de clientes o reservas (usar datos de ejemplo). Antes de usar una grabación, revisar que no aparezcan chats, códigos de verificación ni galería de fotos; cortar esas partes.
 - Pasar el guion al cliente antes de publicar.
 - Usar "Invitar colaborador" con los clientes que tienen Instagram para alcanzar su audiencia.
-- Máximo 3 publicaciones por semana (lunes 20:00, miércoles 21:00, sábado 21:00) y nunca 2 el mismo día.
+- Máximo 3 publicaciones por semana en total (lunes 20:00, miércoles 21:00, sábado 21:00) y nunca 2 el mismo día. Un carrusel reemplaza a un reel, no se suma.
 - Música: no agregar; el usuario la elige desde la biblioteca de Instagram.
 
 ## Banco de reels
@@ -48,9 +48,9 @@ Variar entre dolor, pregunta y dato. Evitar palabras como backend, framework, AP
 |---|---|
 | Dogtoralia: catálogo + pedido por WhatsApp | Producido (27-oct-2026) |
 | Caroline Magic: marca personal | Producido (27-oct-2026) |
-| Cabañas del sur: reserva directa sin comisión | Falta grabación con datos de ejemplo |
-| Estribor Consultores: sitio corporativo | Falta grabación |
-| Mesonero: demo de llamada a la mesa | Guion listo (plan 16-28 nov); grabar como demo hasta tener restaurante piloto |
+| Cabañas del sur: reserva directa sin comisión | Publicado (28-oct-2026) |
+| Estribor Consultores: sitio corporativo | Publicado (28-oct-2026) |
+| Mesonero: demo de llamada a la mesa | Guion listo; grabar como demo hasta tener restaurante piloto |
 | Carrusel "¿Tu cabaña pasa la prueba?" | Producido (11-nov-2026) |
 
 ## Producción
